@@ -2,30 +2,30 @@ import pygame
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
-    def __init__(self, x, y, radius):
+	def __init__(self, x, y, radius):
         # we will be using this later
-        if hasattr(self, "containers"):
-            super().__init__(self.containers)
-        else:
-            super().__init__()
+		if hasattr(self, "containers"):
+			super().__init__(self.containers)
+		else:
+			super().__init__()
 
-        self.position = pygame.Vector2(x, y)
-        self.velocity = pygame.Vector2(0, 0)
-        self.radius = radius
+		self.position = pygame.Vector2(x, y)
+		self.velocity = pygame.Vector2(0, 0)
+		self.radius = radius
 
-    def draw(self, screen):
+	def draw(self, screen):
         # must override
-        pass
+		pass
 
-    def update(self, dt):
+	def update(self, dt):
         # must override
-        pass
-	
-    def collides_with(self, other):
-        r1 = self.radius
-	r2 = other.radius 
-	if self.position.distance_to() <= r1 + r2:
-		return True
-	if self.position.distance_to() >= r1 + r2:
-		return False
+ 		pass
+
+	def collides_with(self, other):
+		r1 = self.radius
+		r2 = other.radius
+		if self.position.distance_to(other.position) <= r1 + r2:
+			return True
+		if self.position.distance_to(other.position) >= r1 + r2:
+			return False
 
